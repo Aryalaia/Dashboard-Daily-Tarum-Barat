@@ -55,15 +55,15 @@
       position: relative;
     }
 
-    /* ---------------- SIDEBAR (LIGHT, SIMPLE & INTERACTIVE) ---------------- */
+    /* ---------------- SIDEBAR (SLATE NAVY + WHITE ACTIVE PILL) ---------------- */
     .sidebar {
-      width: 232px;
+      width: 244px;
       flex-shrink: 0;
-      background: #123456;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 22px;
-      box-shadow: 0 12px 28px rgba(15, 45, 76, 0.16);
-      padding: 16px 12px;
+      background: linear-gradient(180deg, #274a6d 0%, #21405e 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 26px;
+      box-shadow: 0 14px 32px rgba(15, 40, 68, 0.18);
+      padding: 18px 14px 16px;
       display: flex;
       flex-direction: column;
       color: #f4f9fd;
@@ -71,114 +71,135 @@
       top: 16px;
       height: calc(100vh - 32px);
       overflow: visible;
-      transition: width 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.15s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 40;
     }
-    .sidebar.collapsed { width: 72px; padding: 16px 10px; }
+    .sidebar.collapsed { width: 76px; padding: 18px 12px 16px; }
     .sidebar.collapsed .brand-meta,
     .sidebar.collapsed .nav-label,
     .sidebar.collapsed .nav-group-title,
-    .sidebar.collapsed .sidebar-footer-text { display: none; }
-    .sidebar.collapsed .nav-item { justify-content: center; padding: 11px 0; }
-    .sidebar.collapsed .brand-row { flex-direction: column; align-items: center; gap: 10px; padding: 2px 0 14px; }
-    .sidebar.collapsed .collapse-btn { margin-left: 0; transform: rotate(180deg); }
+    .sidebar.collapsed .sidebar-user-meta,
+    .sidebar.collapsed .sidebar-sync { display: none; }
+    .sidebar.collapsed .brand-row { justify-content: center; padding: 2px 0 18px; }
+    .sidebar.collapsed .collapse-btn {
+      position: absolute; right: -14px; top: 23px;
+      margin-left: 0; transform: rotate(180deg);
+    }
     .sidebar.collapsed .collapse-btn:hover { transform: rotate(180deg) scale(1.06); }
+    .sidebar.collapsed .nav-item {
+      width: 48px; height: 44px; padding: 0; margin: 0 auto 6px;
+      justify-content: center; border-radius: 14px;
+    }
+    .sidebar.collapsed .nav-divider { margin: 10px 6px; }
+    .sidebar.collapsed .sidebar-user {
+      padding: 6px; justify-content: center; background: transparent; border-color: transparent;
+    }
 
     .brand-row {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 2px 4px 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      margin-bottom: 10px;
+      gap: 11px;
+      padding: 2px 4px 20px;
     }
     .brand-badge {
-      width: 36px; height: 36px; border-radius: 11px;
-      background: linear-gradient(145deg, #32b4d6, #5edec5);
-      color: #0e3252;
+      width: 42px; height: 42px; border-radius: 14px;
+      background: linear-gradient(145deg, #3fd0d4, #63e5c5);
+      color: #123456;
       display: grid; place-items: center;
-      font-weight: 800; font-size: 12px; flex-shrink: 0;
+      font-weight: 800; font-size: 13.5px; flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(10, 32, 54, 0.22);
     }
     .brand-meta { min-width: 0; flex: 1; overflow: hidden; white-space: nowrap; }
-    .brand-name { font-size: 13px; font-weight: 700; line-height: 1.2; text-overflow: ellipsis; overflow: hidden; }
-    .brand-sub { font-size: 11px; color: rgba(244, 249, 253, 0.65); margin-top: 2px; }
+    .brand-name { font-size: 14px; font-weight: 700; line-height: 1.2; color: #fff; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11.5px; color: rgba(235, 244, 252, 0.72); margin-top: 2px; }
 
     .collapse-btn {
       margin-left: auto; flex-shrink: 0;
-      width: 26px; height: 26px; border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.1); color: #e6f2fb;
+      width: 28px; height: 28px; border-radius: 50%;
+      border: none;
+      background: #ffffff; color: #132a42;
+      box-shadow: 0 4px 12px rgba(10, 30, 50, 0.22);
       display: grid; place-items: center; cursor: pointer;
-      transition: background 0.16s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), background 0.12s ease;
     }
-    .collapse-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .collapse-btn:hover { background: #eef6fc; transform: scale(1.06); }
+    .collapse-btn:active { transform: scale(0.95); }
 
     .nav-group-title {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.09em;
-      text-transform: uppercase; color: rgba(244, 249, 253, 0.45);
-      padding: 6px 10px 6px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: rgba(226, 238, 248, 0.56);
+      padding: 6px 12px 8px;
+    }
+    .nav-divider {
+      height: 1px; background: rgba(255, 255, 255, 0.12);
+      margin: 12px 10px 8px;
     }
     .nav-item {
       position: relative;
-      display: flex; align-items: center; gap: 10px;
-      padding: 10px 12px; border-radius: 12px;
-      border: none; background: transparent; color: rgba(244, 249, 253, 0.78);
-      font-family: inherit; font-size: 13px; font-weight: 600;
+      display: flex; align-items: center; gap: 12px;
+      padding: 11px 14px; border-radius: 14px;
+      border: none; background: transparent;
+      color: rgba(241, 246, 251, 0.88);
+      font-family: inherit; font-size: 13.5px; font-weight: 600;
       cursor: pointer; width: 100%; text-align: left;
-      margin-bottom: 3px;
-      transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+      margin-bottom: 4px;
+      transition: background 0.12s ease, color 0.12s ease, transform 0.12s ease;
     }
-    .nav-item:hover { background: rgba(255, 255, 255, 0.08); color: #fff; transform: translateX(2px); }
-    .sidebar.collapsed .nav-item:hover { transform: none; }
+    .nav-item:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+    .nav-item:active { transform: scale(0.97); }
     .nav-item.active {
-      background: rgba(43, 164, 203, 0.24);
-      color: #fff;
+      background: #f8fafc;
+      color: #132a42;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(10, 30, 52, 0.18);
     }
-    .nav-item.active::before {
-      content: ''; position: absolute; left: 0; top: 8px; bottom: 8px;
-      width: 3px; border-radius: 99px; background: #5edec5;
-    }
-    .sidebar.collapsed .nav-item.active::before { left: -10px; }
     .nav-icon {
-      width: 19px; height: 19px; display: grid; place-items: center; flex-shrink: 0;
-      opacity: 0.9;
+      width: 20px; height: 20px;
+      display: grid; place-items: center; flex-shrink: 0;
     }
-    .nav-item.active .nav-icon { color: #5edec5; opacity: 1; }
+    .nav-item.active .nav-icon { color: #132a42; }
 
     /* Tooltip otomatis saat sidebar diperkecil */
-    .sidebar.collapsed .nav-item::after,
-    .sidebar.collapsed .sidebar-footer-btn::after {
+    .sidebar.collapsed .nav-item::after {
       content: attr(data-tip);
-      position: absolute; left: calc(100% + 12px); top: 50%;
+      position: absolute; left: calc(100% + 14px); top: 50%;
       transform: translateY(-50%) translateX(-4px);
-      background: #0f2c48; color: #fff; font-size: 11.5px; font-weight: 600;
-      padding: 6px 10px; border-radius: 8px; white-space: nowrap;
+      background: #132a42; color: #fff; font-size: 11.5px; font-weight: 600;
+      padding: 6px 10px; border-radius: 9px; white-space: nowrap;
       box-shadow: 0 8px 20px rgba(10, 30, 50, 0.24);
       opacity: 0; pointer-events: none;
-      transition: opacity 0.15s ease, transform 0.15s ease;
+      transition: opacity 0.12s ease, transform 0.12s ease;
       z-index: 60;
     }
-    .sidebar.collapsed .nav-item:hover::after,
-    .sidebar.collapsed .sidebar-footer-btn:hover::after {
+    .sidebar.collapsed .nav-item:hover::after {
       opacity: 1; transform: translateY(-50%) translateX(0);
     }
 
     .sidebar-footer {
       margin-top: auto;
-      padding: 12px 6px 2px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 11px; color: rgba(244, 249, 253, 0.62);
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .sidebar-footer-btn {
-      position: relative;
-      display: flex; align-items: center; justify-content: center; gap: 7px;
-      width: 100%; margin-top: 8px; padding: 8px 10px;
-      border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.06); color: rgba(244, 249, 253, 0.9);
-      font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
-      transition: background 0.16s ease, color 0.16s ease;
+    .sidebar-user {
+      width: 100%; border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 16px; padding: 9px 10px;
+      display: flex; align-items: center; gap: 10px;
+      color: #fff; cursor: pointer; text-align: left;
+      font-family: inherit;
+      transition: background 0.12s ease;
     }
-    .sidebar-footer-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+    .sidebar-user:hover { background: rgba(255, 255, 255, 0.14); }
+    .sidebar-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: #e8f3fb; color: #132a42;
+      display: grid; place-items: center; flex-shrink: 0;
+      font-size: 11.5px; font-weight: 800;
+    }
+    .sidebar-user-meta { min-width: 0; overflow: hidden; white-space: nowrap; }
+    .sidebar-user-name { font-size: 12.5px; font-weight: 700; line-height: 1.2; }
+    .sidebar-sync { font-size: 10.5px; color: rgba(235, 244, 252, 0.7); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; }
 
     /* ---------------- MAIN ---------------- */
     .main-area {
@@ -640,32 +661,45 @@
         <div class="brand-badge">TB2</div>
         <div class="brand-meta">
           <div class="brand-name">Tarum Barat II</div>
-          <div class="brand-sub">Daily · 14107</div>
+          <div class="brand-sub">Store 14107</div>
         </div>
         <button class="collapse-btn" onclick="toggleCollapse()" aria-label="Perkecil sidebar" title="Perkecil / Perlebar">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
       </div>
 
-      <div class="nav-group-title">Menu</div>
+      <div class="nav-group-title">Main</div>
       <button class="nav-item active" data-tab="daily" data-tip="Daily" aria-current="page" onclick="switchTab('daily', this)">
-        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16v-6"/></svg></span>
+        <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg></span>
         <span class="nav-label">Daily</span>
       </button>
       <button class="nav-item" data-tab="focus" data-tip="Product Focus" onclick="switchTab('focus', this)">
-        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+        <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
         <span class="nav-label">Product Focus</span>
       </button>
       <button class="nav-item" data-tab="brand" data-tip="Brand & Cicilan" onclick="switchTab('brand', this)">
-        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
+        <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
         <span class="nav-label">Brand &amp; Cicilan</span>
       </button>
 
+      <div class="nav-divider"></div>
+      <div class="nav-group-title">System</div>
+      <button class="nav-item" data-tip="Refresh Data" onclick="refreshAll()">
+        <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></span>
+        <span class="nav-label">Refresh Data</span>
+      </button>
+      <button class="nav-item" data-tip="Kunci Dashboard" onclick="resetPin()">
+        <span class="nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+        <span class="nav-label">Kunci Dashboard</span>
+      </button>
+
       <div class="sidebar-footer">
-        <div class="sidebar-footer-text" id="footerUpdate">Terakhir sinkron: -</div>
-        <button class="sidebar-footer-btn" data-tip="Kunci" onclick="resetPin()" title="Keluar / Ganti PIN">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <span class="sidebar-footer-text">Kunci</span>
+        <button class="sidebar-user" onclick="resetPin()" title="PIN Verified — klik untuk kunci dashboard">
+          <span class="sidebar-avatar">AU</span>
+          <span class="sidebar-user-meta">
+            <span class="sidebar-user-name" style="display:block;">Authorized User</span>
+            <span class="sidebar-sync" id="footerUpdate" style="display:block;">PIN Verified</span>
+          </span>
         </button>
       </div>
     </aside>
