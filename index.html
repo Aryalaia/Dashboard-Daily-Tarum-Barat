@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Achievement — Tarum Barat II (14107)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-a: #dfebf5;
+      --bg-b: #c8deef;
+      --bg-c: #f2f7fb;
+      --sidebar-bg: #14385e;
+      --glass: rgba(255, 255, 255, 0.8);
+      --glass-strong: rgba(255, 255, 255, 0.94);
+      --glass-border: rgba(196, 218, 236, 0.72);
+      --glass-shadow: 0 16px 38px rgba(18, 52, 86, 0.08);
+      --accent-1: #2ba4cb;
+      --accent-2: #1c5a8f;
+      --accent-deep: #164470;
+      --ink: #132538;
+      --ink-soft: #486078;
+      --ink-muted: #7088a0;
+      --ok-bg: rgba(54, 207, 178, 0.2);
+      --ok-fg: #0d7a69;
+      --warn-bg: rgba(217, 119, 6, 0.16);
+      --warn-fg: #9c4f05;
+      --bad-bg: rgba(210, 62, 52, 0.16);
+      --bad-fg: #ad2a21;
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 15px;
+      --sidebar-w: 246px;
+      --sidebar-w-collapsed: 78px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      min-height: 100%;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(135deg, #cde1f0 0%, #e6f0f7 48%, #f3f8fc 100%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      padding: 16px;
+      gap: 16px;
+      position: relative;
+    }
+
+    /* ---------------- SIDEBAR ---------------- */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--sidebar-bg);
+      transform: translateZ(0);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 22px 50px rgba(15, 45, 76, 0.22);
+      padding: 18px 13px;
+      display: flex;
+      flex-direction: column;
+      color: #f4f9fd;
+      position: sticky;
+      top: 16px;
+      height: calc(100vh - 32px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      transition: width 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 40;
+    }
+    .sidebar.collapsed { width: var(--sidebar-w-collapsed); }
+    .sidebar.collapsed .brand-meta,
+    .sidebar.collapsed .nav-label,
+    .sidebar.collapsed .nav-group-title,
+    .sidebar.collapsed .sidebar-footer-text { display: none; }
+    .sidebar.collapsed .nav-item { justify-content: center; padding: 12px; }
+    .sidebar.collapsed .brand-row { flex-direction: column; align-items: center; gap: 10px; padding: 2px 0 14px; }
+    .sidebar.collapsed .collapse-btn { position: static; transform: rotate(180deg); }
+    .sidebar.collapsed .collapse-btn:hover { transform: rotate(180deg) scale(1.08); }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 2px 6px 18px;
+      position: relative;
+    }
+    .brand-badge {
+      width: 40px; height: 40px; border-radius: 13px;
+      background: linear-gradient(145deg, #32b4d6, #5edec5);
+      color: var(--accent-deep);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 13px; flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(12, 40, 68, 0.25);
+    }
+    .brand-meta { overflow: hidden; white-space: nowrap; }
+    .brand-name { font-size: 13.5px; font-weight: 800; line-height: 1.2; }
+    .brand-sub { font-size: 11px; opacity: 0.78; margin-top: 2px; }
+
+    .collapse-btn {
+      position: absolute; right: 2px; top: 9px;
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.65);
+      background: rgba(255,255,255,0.95); color: var(--accent-deep);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      font-size: 15px; font-weight: 800; line-height: 1; padding-bottom: 2px;
+      transition: transform 0.2s ease;
+    }
+    .collapse-btn:hover { transform: scale(1.08); }
+
+    .nav-group-title {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; opacity: 0.56;
+      padding: 12px 10px 6px;
+    }
+    .nav-item {
+      display: flex; align-items: center; gap: 11px;
+      padding: 11px 12px; border-radius: 13px;
+      border: none; background: transparent; color: rgba(244, 249, 253, 0.85);
+      font-family: inherit; font-size: 13px; font-weight: 600;
+      cursor: pointer; width: 100%; text-align: left;
+      margin-bottom: 4px; transition: background 0.18s ease, color 0.18s ease;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .nav-item.active {
+      background: linear-gradient(135deg, rgba(43, 164, 203, 0.92), rgba(28, 120, 168, 0.92));
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(10, 32, 54, 0.28);
+    }
+    .nav-icon { font-size: 15px; width: 20px; text-align: center; flex-shrink: 0; }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      font-size: 11px; opacity: 0.78;
+    }
+    .sidebar-footer-btn {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      width: 100%; margin-top: 8px; padding: 8px 10px;
+      border-radius: 10px; border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.08); color: #fff;
+      font-family: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .sidebar-footer-btn:hover { background: rgba(255,255,255,0.16); }
+
+    /* ---------------- MAIN ---------------- */
+    .main-area {
+      flex: 1; min-width: 0;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+
+    .topbar {
+      background: rgba(255, 255, 255, 0.9);
+      contain: layout style;
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--glass-shadow);
+      padding: 16px 22px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .mobile-menu-btn {
+      display: none; width: 38px; height: 38px; border-radius: 12px;
+      border: 1px solid var(--glass-border); background: #fff;
+      color: var(--accent-deep); font-size: 18px; cursor: pointer;
+    }
+    .page-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 26px; font-weight: 400; color: var(--ink); line-height: 1.1;
+    }
+    .page-subtitle { font-size: 12.5px; color: var(--ink-soft); margin-top: 3px; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill-badge {
+      padding: 7px 12px; border-radius: 99px;
+      background: rgba(22, 68, 112, 0.08);
+      color: var(--accent-deep); font-size: 11.5px; font-weight: 700;
+    }
+    .btn-primary {
+      padding: 8px 15px; border-radius: 99px; border: none;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-deep));
+      color: #fff; font-family: inherit; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 6px 16px rgba(22, 68, 112, 0.22);
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease;
+    }
+    .btn-primary:hover { transform: translate3d(0, -1px, 0); opacity: 0.96; }
+    .btn-ghost {
+      padding: 7px 13px; border-radius: 99px;
+      border: 1px solid var(--glass-border); background: #fff;
+      color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--accent-1); color: var(--accent-deep); }
+
+    /* ---------------- SECTIONS & CARDS ---------------- */
+    .tab-pane { display: none; flex-direction: column; gap: 16px; }
+    .tab-pane.active { display: flex; animation: paneIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes paneIn {
+      from { opacity: 0; transform: translate3d(0, 8px, 0); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      contain: layout style;
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--glass-shadow);
+      padding: 20px;
+    }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .card-title { font-size: 15px; font-weight: 800; color: var(--ink); }
+    .card-sub { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .kpi-card {
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: 0 10px 26px rgba(18, 52, 86, 0.06);
+      position: relative; overflow: hidden;
+    }
+    .kpi-card.hero {
+      background: linear-gradient(135deg, #164470 0%, #1f6c9c 65%, #2ba4cb 100%);
+      color: #fff; border: none;
+    }
+    .kpi-card.hero .kpi-label,
+    .kpi-card.hero .kpi-foot { color: rgba(255,255,255,0.82); }
+    .kpi-label {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--ink-muted);
+    }
+    .kpi-val {
+      font-size: 23px; font-weight: 800; margin-top: 6px; letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .kpi-foot {
+      font-size: 11.5px; color: var(--ink-soft); margin-top: 6px;
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 3px 9px;
+      border-radius: 99px; font-size: 11px; font-weight: 700;
+    }
+    .badge.ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .badge.bad { background: var(--bad-bg); color: var(--bad-fg); }
+    .badge.info { background: rgba(43, 164, 203, 0.16); color: var(--accent-deep); }
+    .kpi-card.hero .badge.ok { background: rgba(94, 222, 197, 0.25); color: #eafffa; }
+    .kpi-card.hero .badge.bad { background: rgba(255, 110, 100, 0.28); color: #fff; }
+
+    /* ---------------- STAFF CARDS (WITH PHOTO & CLICK HIGHLIGHT) ---------------- */
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .staff-card {
+      background: rgba(248, 252, 255, 0.96);
+      border: 1.5px solid rgba(196, 218, 236, 0.78);
+      border-radius: 18px;
+      padding: 16px;
+      cursor: pointer;
+      contain: layout style;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, border-color 0.18s ease;
+    }
+    .staff-card:hover {
+      transform: translate3d(0, -3px, 0);
+      border-color: var(--accent-1);
+    }
+    .staff-card.selected {
+      border: 2px solid var(--accent-1);
+      box-shadow: 0 14px 28px rgba(22, 68, 112, 0.18);
+      background: linear-gradient(145deg, #ffffff, #e6f5fb);
+      transform: translate3d(0, -3px, 0) scale(1.015);
+      z-index: 2;
+    }
+    .staff-card.dimmed { opacity: 0.46; transform: translate3d(0, 0, 0) scale(0.985); }
+    .staff-card.dimmed:hover { opacity: 0.85; transform: translate3d(0, -1px, 0) scale(0.995); }
+    .staff-card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .staff-avatar {
+      width: 54px; height: 54px; border-radius: 16px; flex-shrink: 0; overflow: hidden;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-deep));
+      color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 17px;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .staff-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .staff-card.selected .staff-avatar {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 3px #1b5286;
+    }
+    .staff-name { font-size: 15px; font-weight: 800; color: var(--ink); }
+    .staff-id { font-size: 11px; color: var(--ink-muted); margin-top: 2px; word-break: break-word; }
+    .staff-amount { font-size: 20px; font-weight: 800; color: var(--accent-deep); margin: 4px 0 8px; }
+    .progress-track {
+      height: 8px; width: 100%; border-radius: 99px;
+      background: rgba(22, 68, 112, 0.1); overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent-1), #26b89e);
+      transform-origin: left center;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .progress-fill.warn { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .progress-fill.bad { background: linear-gradient(90deg, #e11d48, #fb7185); }
+    .staff-mini-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 6px; margin-top: 12px; padding-top: 10px;
+      border-top: 1px dashed rgba(150, 180, 205, 0.55);
+      font-size: 11px;
+    }
+    .staff-mini-stats span { color: var(--ink-muted); display: block; }
+    .staff-mini-stats b { color: var(--ink); font-weight: 800; }
+
+    /* ---------------- GRIDS ---------------- */
+    .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+    /* ---------------- TABLES ---------------- */
+    .table-wrap { width: 100%; overflow-x: auto; border-radius: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(196, 218, 236, 0.5);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      background: rgba(22, 68, 112, 0.06);
+      color: var(--accent-deep);
+      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+      text-align: center;
+    }
+    th:first-child { text-align: left; border-top-left-radius: 10px; }
+    th:last-child { border-top-right-radius: 10px; }
+    .num { text-align: right !important; font-variant-numeric: tabular-nums; }
+    th.num { text-align: center !important; }
+    .center { text-align: center !important; }
+    tr.row-highlight td { background: rgba(43, 164, 203, 0.14) !important; font-weight: 700; }
+    tr.row-total td {
+      background: rgba(22, 68, 112, 0.08);
+      font-weight: 800; color: var(--accent-deep);
+      border-bottom: none;
+    }
+    tr.row-cancelled td { opacity: 0.5; text-decoration: line-through; }
+
+    /* ---------------- CONTEST CARDS ---------------- */
+    .contest-card {
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: 0 8px 20px rgba(18, 52, 86, 0.05);
+      display: flex; flex-direction: column; gap: 10px;
+      contain: layout style;
+    }
+    .contest-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .contest-title { font-size: 13.5px; font-weight: 800; color: var(--accent-deep); }
+
+    /* ---------------- FILTERS & PAGINATION ---------------- */
+    .toolbar {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .input-box, .select-box {
+      padding: 9px 13px; border-radius: 12px;
+      border: 1px solid var(--glass-border); background: #fff;
+      font-family: inherit; font-size: 12.5px; color: var(--ink);
+      outline: none;
+    }
+    .input-box { min-width: 220px; flex: 1; }
+    .input-box:focus, .select-box:focus { border-color: var(--accent-1); box-shadow: 0 0 0 3px rgba(43,164,203,0.16); }
+    .pagination {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-top: 12px; font-size: 12px; color: var(--ink-soft);
+      flex-wrap: wrap;
+    }
+    .chart-box { position: relative; height: 260px; width: 100%; }
+
+    /* ---------------- FILTER CHIPS ---------------- */
+    .chip-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      padding: 6px 13px; border-radius: 99px;
+      border: 1px solid var(--glass-border); background: #fff;
+      color: var(--ink-soft); font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .chip.active {
+      background: var(--accent-deep); color: #fff; border-color: var(--accent-deep);
+    }
+
+    /* ---------------- LOGIN / PIN OVERLAY ---------------- */
+    .overlay {
+      position: fixed; inset: 0; z-index: 100;
+      display: none; place-items: center; padding: 20px;
+      background: rgba(16, 42, 70, 0.45);
+    }
+    .overlay.show { display: grid; }
+    .pin-card {
+      width: 100%; max-width: 390px;
+      background: rgba(255,255,255,0.96);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 26px; padding: 28px;
+      box-shadow: 0 28px 60px rgba(10, 32, 54, 0.28);
+      text-align: center;
+    }
+    .pin-card h2 { font-family: 'DM Serif Display', serif; font-size: 26px; margin-bottom: 6px; }
+    .pin-card p { font-size: 13px; color: var(--ink-soft); margin-bottom: 18px; }
+    .pin-input {
+      width: 100%; padding: 13px 16px; border-radius: 14px;
+      border: 1.5px solid var(--glass-border);
+      font-family: inherit; font-size: 18px; font-weight: 800;
+      letter-spacing: 0.28em; text-align: center; color: var(--accent-deep);
+      margin-bottom: 12px; outline: none;
+    }
+    .pin-input:focus { border-color: var(--accent-1); }
+    .pin-error { font-size: 12px; color: var(--bad-fg); min-height: 18px; margin-bottom: 10px; font-weight: 600; }
+
+    .loading-state {
+      text-align: center; padding: 48px 20px; color: var(--ink-soft); font-weight: 600;
+    }
+    .backdrop {
+      display: none; position: fixed; inset: 0;
+      background: rgba(12, 32, 52, 0.4); z-index: 35;
+    }
+    .backdrop.show { display: block; }
+
+    /* ---------------- RESPONSIVE ---------------- */
+    @media (max-width: 1120px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .app-shell { padding: 10px; gap: 10px; }
+      .sidebar {
+        position: fixed; left: 10px; top: 10px; bottom: 10px;
+        height: auto; transform: translateX(-120%);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .collapse-btn { display: none; }
+      .mobile-menu-btn { display: grid; place-items: center; }
+      .staff-grid, .grid-3 { grid-template-columns: 1fr; }
+      .page-title { font-size: 21px; }
+    }
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* -------- LIVE DOT & ENHANCED KPI CARDS -------- */
+    .live-dot {
+      position: relative; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+      background: #10b981; margin-right: 7px; vertical-align: middle;
+    }
+    .live-dot::after {
+      content: ''; position: absolute; inset: -3px; border-radius: 50%;
+      border: 2px solid #10b981; opacity: 0.7;
+      animation: livePulse 2s ease-out infinite;
+    }
+    @keyframes livePulse {
+      0% { transform: scale(0.7); opacity: 0.75; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+    .kpi-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .kpi-card:hover { transform: translate3d(0, -3px, 0); }
+    .kpi-card.hero::after {
+      content: ''; position: absolute; right: -26px; top: -26px;
+      width: 110px; height: 110px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1); pointer-events: none;
+    }
+    .kpi-card.tone-ok {
+      background: linear-gradient(145deg, #ffffff 0%, #edfcf7 100%);
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+    .kpi-card.tone-bad {
+      background: linear-gradient(145deg, #ffffff 0%, #fff2f2 100%);
+      border-color: rgba(225, 29, 72, 0.25);
+    }
+    .kpi-card.tone-tv {
+      background: linear-gradient(145deg, #ffffff 0%, #eef4ff 100%);
+      border-color: rgba(59, 130, 246, 0.25);
+    }
+    .kpi-card.tone-phone {
+      background: linear-gradient(145deg, #ffffff 0%, #eef9fc 100%);
+      border-color: rgba(43, 164, 203, 0.28);
+    }
+    .kpi-top-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .kpi-icon {
+      width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 16px;
+      background: rgba(22, 68, 112, 0.08);
+    }
+    .kpi-card.hero .kpi-icon { background: rgba(255, 255, 255, 0.18); }
+    .kpi-card.tone-ok .kpi-icon { background: rgba(16, 185, 129, 0.15); }
+    .kpi-card.tone-bad .kpi-icon { background: rgba(225, 29, 72, 0.14); }
+    .kpi-card.tone-tv .kpi-icon { background: rgba(59, 130, 246, 0.14); }
+    .kpi-card.tone-phone .kpi-icon { background: rgba(43, 164, 203, 0.16); }
+    .kpi-mini-bar {
+      height: 5px; width: 100%; border-radius: 99px;
+      background: rgba(22, 68, 112, 0.1); overflow: hidden; margin-top: 10px;
+    }
+    .kpi-card.hero .kpi-mini-bar { background: rgba(255, 255, 255, 0.22); }
+    .kpi-mini-fill {
+      height: 100%; width: 100%; border-radius: 99px;
+      transform-origin: left center;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(90deg, #2ba4cb, #10b981);
+    }
+    .kpi-card.hero .kpi-mini-fill { background: linear-gradient(90deg, #7ef0d6, #ffffff); }
+    .kpi-card.tone-tv .kpi-mini-fill { background: linear-gradient(90deg, #2563eb, #38bdf8); }
+    .kpi-card.tone-phone .kpi-mini-fill { background: linear-gradient(90deg, #0891b2, #2dd4bf); }
+
+    /* -------- ZERO HORIZONTAL SCROLL (PRODUCT FOCUS & BRAND) -------- */
+    .contest-card { padding: 14px 13px; }
+    .compact-wrap { width: 100%; overflow-x: visible; }
+    .compact-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 11.5px; }
+    .compact-table th, .compact-table td {
+      padding: 7px 4px;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      line-height: 1.25;
+      border-bottom: 1px solid rgba(196, 218, 236, 0.45);
+    }
+    .compact-table th {
+      font-size: 9.8px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      padding: 7px 3px;
+    }
+    .compact-table .num {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+    }
+    .compact-table .badge {
+      padding: 2px 6px;
+      font-size: 10px;
+    }
+    .contest-bar {
+      height: 5px; width: 100%; border-radius: 99px;
+      background: rgba(22, 68, 112, 0.09); overflow: hidden;
+    }
+    .contest-bar-fill {
+      height: 100%; width: 100%; border-radius: 99px;
+      transform-origin: left center;
+      background: linear-gradient(90deg, #2ba4cb, #10b981);
+    }
+    .contest-bar-fill.warn { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .contest-bar-fill.bad { background: linear-gradient(90deg, #e11d48, #fb7185); }
+    @media (max-width: 1280px) {
+      #contestGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #brandDetailGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      #contestGrid, #brandDetailGrid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="backdrop" id="backdrop" onclick="toggleMobileSidebar(false)"></div>
+
+  <!-- PIN ACCESS OVERLAY -->
+  <div class="overlay" id="pinOverlay">
+    <div class="pin-card">
+      <div class="brand-badge" style="margin:0 auto 14px;width:52px;height:52px;font-size:17px;">TB2</div>
+      <h2>Akses Dashboard</h2>
+      <p id="pinMessage">Masukkan PIN akses untuk membuka Daily Achievement Tarum Barat II.</p>
+      <input type="password" inputmode="numeric" class="pin-input" id="pinInput" placeholder="•••••" maxlength="12" onkeydown="if(event.key==='Enter')submitPin();" />
+      <div class="pin-error" id="pinError"></div>
+      <button class="btn-primary" style="width:100%;justify-content:center;padding:12px;" onclick="submitPin()">Masuk Dashboard</button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <div class="brand-badge">TB2</div>
+        <div class="brand-meta">
+          <div class="brand-name">Tarum Barat II</div>
+          <div class="brand-sub">Daily Achievement · 14107</div>
+        </div>
+        <button class="collapse-btn" onclick="toggleCollapse()" title="Perkecil sidebar">‹</button>
+      </div>
+
+      <div class="nav-group-title">Ringkasan</div>
+      <button class="nav-item active" data-tab="daily" onclick="switchTab('daily', this)">
+        <span class="nav-icon">📊</span><span class="nav-label">DAILY</span>
+      </button>
+      <button class="nav-item" data-tab="focus" onclick="switchTab('focus', this)">
+        <span class="nav-icon">🎯</span><span class="nav-label">PRODUCT FOCUS</span>
+      </button>
+      <button class="nav-item" data-tab="brand" onclick="switchTab('brand', this)">
+        <span class="nav-icon">🏷️</span><span class="nav-label">BRAND & CICILAN</span>
+      </button>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-text" id="footerUpdate">Terakhir sinkron: -</div>
+        <button class="sidebar-footer-btn" onclick="resetPin()" title="Keluar / Ganti PIN">
+          <span>🔒</span><span class="sidebar-footer-text">Kunci Dashboard</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" onclick="toggleMobileSidebar(true)">☰</button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Daily Achievement</h1>
+            <div class="page-subtitle" id="pageSubtitle">Memuat data dari Google Sheets…</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="pill-badge" id="txDateBadge">📅 -</span>
+          <button class="btn-primary" onclick="refreshAll()">↻ Refresh Data</button>
+        </div>
+      </header>
+
+      <div id="loadingBanner" class="glass-card loading-state">Memuat data dashboard…</div>
+      <div id="errorBanner" class="glass-card" style="display:none;color:var(--bad-fg);font-weight:700;"></div>
+
+      <!-- TAB 1: DAILY -->
+      <section class="tab-pane active" id="tab-daily">
+        <div class="kpi-grid" id="dailyKpiGrid"></div>
+
+        <div class="glass-card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Performa Staff Harian</div>
+              <div class="card-sub">Klik kartu foto staff untuk menyorot performa & tabel di bawah (klik lagi untuk tampilkan semua)</div>
+            </div>
+            <button class="btn-ghost" id="resetStaffBtn" style="display:none;" onclick="toggleStaff('ALL');">Tampilkan Semua</button>
+          </div>
+          <div class="staff-grid" id="staffMiniCards"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass-card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Target vs Achievement Staff</div>
+                <div class="card-sub">Perbandingan pencapaian harian per staff (Rp)</div>
+              </div>
+            </div>
+            <div class="chart-box"><canvas id="staffBarChart"></canvas></div>
+          </div>
+          <div class="glass-card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Conversion Rate (CR TV & Phone)</div>
+                <div class="card-sub">Perbandingan persentase attach rate</div>
+              </div>
+            </div>
+            <div class="chart-box"><canvas id="crChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Tabel Detail Daily Revenue & Conversion</div>
+              <div class="card-sub">Sumber: Sheet DAILY</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Staff</th>
+                  <th class="num">Target</th>
+                  <th class="num">Achievement</th>
+                  <th class="num">Ach %</th>
+                  <th class="num">Remaining</th>
+                  <th class="num">TV LED</th>
+                  <th class="num">TV ACC</th>
+                  <th class="num">CR TV</th>
+                  <th class="num">Phone</th>
+                  <th class="num">Hydrogel</th>
+                  <th class="num">CR Phone</th>
+                </tr>
+              </thead>
+              <tbody id="dailyTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PRODUCT FOCUS -->
+      <section class="tab-pane" id="tab-focus">
+        <div class="glass-card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Product Focus / Sales Contest</div>
+              <div class="card-sub">Filter berdasarkan nama staff atau lihat pencapaian seluruh toko</div>
+            </div>
+            <div class="chip-row" id="focusFilterChips"></div>
+          </div>
+          <div class="grid-3" id="contestGrid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: BRAND & INSTALLMENT -->
+      <section class="tab-pane" id="tab-brand">
+        <div class="kpi-grid" id="brandKpiGrid" style="grid-template-columns: repeat(3, minmax(0, 1fr));"></div>
+
+        <div class="grid-3">
+          <div class="glass-card">
+            <div class="card-head">
+              <div><div class="card-title">Phone / Tablet (Value)</div></div>
+            </div>
+            <div class="chart-box"><canvas id="phoneBrandChart"></canvas></div>
+          </div>
+          <div class="glass-card">
+            <div class="card-head">
+              <div><div class="card-title">CE / Electronics (Value)</div></div>
+            </div>
+            <div class="chart-box"><canvas id="ceBrandChart"></canvas></div>
+          </div>
+          <div class="glass-card">
+            <div class="card-head">
+              <div><div class="card-title">Installment (Value)</div></div>
+            </div>
+            <div class="chart-box"><canvas id="installmentBrandChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="grid-3" id="brandDetailGrid">
+          <div class="glass-card" style="padding:16px 14px;">
+            <div class="card-head" style="margin-bottom:10px;"><div class="card-title">Detail Phone / Tablet</div><span class="badge info">Rp</span></div>
+            <div class="compact-wrap">
+              <table class="compact-table">
+                <colgroup><col style="width:42%" /><col style="width:18%" /><col style="width:40%" /></colgroup>
+                <thead><tr><th>Brand</th><th class="num">Qty</th><th class="num">Value</th></tr></thead>
+                <tbody id="phoneBrandTable"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="glass-card" style="padding:16px 14px;">
+            <div class="card-head" style="margin-bottom:10px;"><div class="card-title">Detail CE</div><span class="badge info">Rp</span></div>
+            <div class="compact-wrap">
+              <table class="compact-table">
+                <colgroup><col style="width:46%" /><col style="width:16%" /><col style="width:38%" /></colgroup>
+                <thead><tr><th>Brand</th><th class="num">Qty</th><th class="num">Value</th></tr></thead>
+                <tbody id="ceBrandTable"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="glass-card" style="padding:16px 14px;">
+            <div class="card-head" style="margin-bottom:10px;"><div class="card-title">Detail Installment</div><span class="badge info">Rp</span></div>
+            <div class="compact-wrap">
+              <table class="compact-table">
+                <colgroup><col style="width:44%" /><col style="width:20%" /><col style="width:36%" /></colgroup>
+                <thead><tr><th>Financing</th><th class="num">Ktr</th><th class="num">Value</th></tr></thead>
+                <tbody id="installmentBrandTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ============================================================
+    // TEMPEL LINK FOTO STAFF DI SINI (Google Drive atau URL langsung)
+    // ============================================================
+    const STAFF_PHOTOS = {
+      'Anggie': '',
+      'Dian': '',
+      'Poppy': ''
+    };
+
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyq1D_x0IfyNHGrEjTnYSmF-hf9mbnMz6cw1R_CUW59CQe1BvTM2vFGkSKCt8uTSjUX/exec';
+    const PIN_KEY = 'tb2_daily_access_pin';
+    const DATA_CACHE_KEY = 'tb2_daily_data_cache_v2';
+    let FOCUS_RENDERED = false;
+    let BRAND_RENDERED = false;
+    let APP_DATA = null;
+    let ACTIVE_STAFF = 'ALL';
+    let FOCUS_STAFF = 'ALL';
+    let CURRENT_TAB = 'daily';
+    let CHARTS = {};
+
+    if (window.Chart) {
+      Chart.defaults.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+      Chart.defaults.animation = { duration: 220, easing: 'easeOutQuart' };
+    }
+
+    function toDirectImg_(url) {
+      const s = String(url || '').trim();
+      if (!s) return '';
+      const m = s.match(/\/d\/([a-zA-Z0-9_-]+)/) || s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w400' : s;
+    }
+
+    function fmtRp(n) {
+      const v = Number(n || 0);
+      const sign = v < 0 ? '-' : '';
+      return sign + 'Rp ' + Math.abs(Math.round(v)).toLocaleString('id-ID');
+    }
+    function fmtNum(n) {
+      return Number(n || 0).toLocaleString('id-ID');
+    }
+    function fmtPct(n) {
+      return Number(n || 0).toFixed(1).replace(/\.0$/, '') + '%';
+    }
+    function initials(name) {
+      const clean = String(name || '').trim();
+      if (!clean) return '?';
+      return clean.split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
+    }
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function badgeClass(pct) {
+      if (pct >= 100) return 'ok';
+      if (pct >= 60) return 'warn';
+      return 'bad';
+    }
+    function getSavedPin() {
+      try { return localStorage.getItem(PIN_KEY) || ''; } catch (e) { return ''; }
+    }
+    function savePin(pin) {
+      try { localStorage.setItem(PIN_KEY, pin); } catch (e) {}
+    }
+    function resetPin() {
+      try { localStorage.removeItem(PIN_KEY); localStorage.removeItem(DATA_CACHE_KEY); } catch (e) {}
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinError').textContent = '';
+      document.getElementById('pinOverlay').classList.add('show');
+    }
+    function toggleCollapse() {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+    }
+    function toggleMobileSidebar(open) {
+      document.getElementById('sidebar').classList.toggle('open', open);
+      document.getElementById('backdrop').classList.toggle('show', open);
+    }
+
+    function switchTab(tabId, btn) {
+      CURRENT_TAB = tabId;
+      document.querySelectorAll('.nav-item').forEach(function (el) { el.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.tab-pane').forEach(function (p) { p.classList.remove('active'); });
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.add('active');
+      toggleMobileSidebar(false);
+
+      const titles = {
+        daily: 'Daily Achievement',
+        focus: 'Product Focus / Sales Contest',
+        brand: 'Brand & Installment'
+      };
+      document.getElementById('pageTitle').textContent = titles[tabId] || 'Daily Achievement';
+
+      if (tabId === 'focus' && APP_DATA && !FOCUS_RENDERED) {
+        FOCUS_RENDERED = true;
+        requestAnimationFrame(renderFocus);
+      }
+      if (tabId === 'brand' && APP_DATA) {
+        requestAnimationFrame(function () {
+          if (!BRAND_RENDERED) {
+            BRAND_RENDERED = true;
+            renderBrand();
+          } else if (CHARTS.phoneBrandChart) {
+            ['phoneBrandChart', 'ceBrandChart', 'installmentBrandChart'].forEach(function (k) {
+              if (CHARTS[k]) CHARTS[k].resize();
+            });
+          }
+        });
+      }
+      if (tabId === 'daily' && APP_DATA) {
+        requestAnimationFrame(function () {
+          if (CHARTS.staffBarChart) {
+            ['staffBarChart', 'crChart'].forEach(function (k) {
+              if (CHARTS[k]) CHARTS[k].resize();
+            });
+          } else {
+            renderDailyCharts();
+          }
+        });
+      }
+    }
+
+    function submitPin() {
+      const pin = document.getElementById('pinInput').value.trim();
+      if (!pin) {
+        document.getElementById('pinError').textContent = 'Silakan masukkan PIN terlebih dahulu.';
+        return;
+      }
+      document.getElementById('pinError').textContent = '';
+      savePin(pin);
+      loadDashboard(pin);
+    }
+
+    function refreshAll() {
+      loadDashboard(getSavedPin(), true);
+    }
+
+    function applyDashboardData(res) {
+      APP_DATA = res;
+      document.getElementById('pageSubtitle').textContent = res.store.title;
+      document.getElementById('txDateBadge').innerHTML = '<span class="live-dot"></span>' + esc(res.store.txDate);
+      document.getElementById('footerUpdate').textContent = 'Sync: ' + res.store.lastUpdated;
+      FOCUS_RENDERED = false;
+      BRAND_RENDERED = false;
+      renderDaily();
+      if (CURRENT_TAB === 'focus') { FOCUS_RENDERED = true; renderFocus(); }
+      if (CURRENT_TAB === 'brand') { BRAND_RENDERED = true; renderBrand(); }
+    }
+
+    function loadDashboard(pin, forceRefresh) {
+      let showedCache = false;
+      if (!forceRefresh && !APP_DATA && pin) {
+        try {
+          const rawCache = localStorage.getItem(DATA_CACHE_KEY);
+          if (rawCache) {
+            const cached = JSON.parse(rawCache);
+            if (cached && cached.store && cached.daily) {
+              document.getElementById('loadingBanner').style.display = 'none';
+              applyDashboardData(cached);
+              showedCache = true;
+            }
+          }
+        } catch (e) {}
+      }
+      if (!showedCache) document.getElementById('loadingBanner').style.display = 'block';
+      document.getElementById('errorBanner').style.display = 'none';
+      const apiUrl = API_URL
+        + '?pin=' + encodeURIComponent(pin || '')
+        + (forceRefresh ? '&refresh=1' : '');
+
+      fetch(apiUrl)
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          document.getElementById('loadingBanner').style.display = 'none';
+          if (!res) {
+            if (!showedCache) showError('Respons kosong dari server.');
+            return;
+          }
+          if (!res.authorized) {
+            document.getElementById('pinOverlay').classList.add('show');
+            document.getElementById('pinMessage').textContent = res.message || 'Masukkan PIN akses.';
+            if (pin) document.getElementById('pinError').textContent = res.message || 'PIN salah.';
+            return;
+          }
+          document.getElementById('pinOverlay').classList.remove('show');
+          if (res.error) {
+            showError(res.error);
+            return;
+          }
+          try { localStorage.setItem(DATA_CACHE_KEY, JSON.stringify(res)); } catch (e) {}
+          applyDashboardData(res);
+        })
+        .catch(function (err) {
+          document.getElementById('loadingBanner').style.display = 'none';
+          if (!showedCache) showError('Gagal memuat data: ' + (err.message || err));
+        });
+
+    function showError(msg) {
+      const el = document.getElementById('errorBanner');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    // ==================== TAB 1: DAILY ====================
+    function renderDaily() {
+      if (!APP_DATA) return;
+      const tot = APP_DATA.daily.total || { target: 0, achievement: 0, achPct: 0, remaining: 0, crTvPct: 0, crPhonePct: 0, tvLed: 0, tvAcc: 0, phone: 0, hydrogel: 0 };
+
+      const achBar = Math.min(1, Math.max(0, (tot.achPct || 0) / 100)).toFixed(4);
+      const tvBar = Math.min(1, Math.max(0, (tot.crTvPct || 0) / 100)).toFixed(4);
+      const phBar = Math.min(1, Math.max(0, (tot.crPhonePct || 0) / 100)).toFixed(4);
+      const isSurplus = tot.remaining >= 0;
+      const kpiHtml =
+        '<div class="kpi-card hero">' +
+          '<div class="kpi-top-row"><div class="kpi-label">Total Achievement Daily</div><div class="kpi-icon">🏆</div></div>' +
+          '<div class="kpi-val">' + fmtRp(tot.achievement) + '</div>' +
+          '<div class="kpi-foot"><span class="badge ' + badgeClass(tot.achPct) + '">' + fmtPct(tot.achPct) + '</span><span>Target ' + fmtRp(tot.target) + '</span></div>' +
+          '<div class="kpi-mini-bar"><div class="kpi-mini-fill" style="transform:scaleX(' + achBar + ');"></div></div>' +
+        '</div>' +
+        '<div class="kpi-card ' + (isSurplus ? 'tone-ok' : 'tone-bad') + '">' +
+          '<div class="kpi-top-row"><div class="kpi-label">Remaining / Gap</div><div class="kpi-icon">' + (isSurplus ? '📈' : '⚡') + '</div></div>' +
+          '<div class="kpi-val" style="color:' + (isSurplus ? 'var(--ok-fg)' : 'var(--bad-fg)') + ';">' + (isSurplus ? '+' : '') + fmtRp(tot.remaining) + '</div>' +
+          '<div class="kpi-foot"><span class="badge ' + (isSurplus ? 'ok' : 'bad') + '">' + (isSurplus ? 'Surplus' : 'Kurang') + '</span><span>' + (isSurplus ? 'Melampaui target harian' : 'Kejar selisih target') + '</span></div>' +
+        '</div>' +
+        '<div class="kpi-card tone-tv">' +
+          '<div class="kpi-top-row"><div class="kpi-label">CR TV (Attach Rate)</div><div class="kpi-icon">📺</div></div>' +
+          '<div class="kpi-val">' + fmtPct(tot.crTvPct) + '</div>' +
+          '<div class="kpi-foot">TV LED: <b>' + fmtNum(tot.tvLed) + '</b> · TV ACC: <b>' + fmtNum(tot.tvAcc) + '</b></div>' +
+          '<div class="kpi-mini-bar"><div class="kpi-mini-fill" style="transform:scaleX(' + tvBar + ');"></div></div>' +
+        '</div>' +
+        '<div class="kpi-card tone-phone">' +
+          '<div class="kpi-top-row"><div class="kpi-label">CR Phone (Hydrogel)</div><div class="kpi-icon">📱</div></div>' +
+          '<div class="kpi-val">' + fmtPct(tot.crPhonePct) + '</div>' +
+          '<div class="kpi-foot">Phone: <b>' + fmtNum(tot.phone) + '</b> · Hydrogel: <b>' + fmtNum(tot.hydrogel) + '</b></div>' +
+          '<div class="kpi-mini-bar"><div class="kpi-mini-fill" style="transform:scaleX(' + phBar + ');"></div></div>' +
+        '</div>';
+      document.getElementById('dailyKpiGrid').innerHTML = kpiHtml;
+
+      document.getElementById('resetStaffBtn').style.display = ACTIVE_STAFF === 'ALL' ? 'none' : 'inline-flex';
+
+      const cards = document.getElementById('staffMiniCards');
+      const body = document.getElementById('dailyTableBody');
+      let cardsHtml = '';
+      let bodyHtml = '';
+
+      APP_DATA.daily.staff.forEach(function (r) {
+        const isSel = ACTIVE_STAFF === r.fullName;
+        const cardCls = ACTIVE_STAFF === 'ALL' ? '' : (isSel ? ' selected' : ' dimmed');
+        const photoUrl = toDirectImg_(STAFF_PHOTOS[r.shortName] || STAFF_PHOTOS[r.fullName] || '');
+        const avatarHtml = photoUrl
+          ? '<img src="' + esc(photoUrl) + '" alt="' + esc(r.shortName) + '" onerror="this.remove();this.parentNode.textContent=\'' + esc(initials(r.shortName)) + '\';" />'
+          : esc(initials(r.shortName));
+        const safeName = r.fullName.replace(/'/g, "\\'");
+        const pWidth = Math.min(100, Math.max(0, r.achPct));
+        const pCls = r.achPct >= 100 ? '' : (r.achPct >= 60 ? ' warn' : ' bad');
+
+        cardsHtml +=
+          '<div class="staff-card' + cardCls + '" data-staff="' + esc(r.fullName) + '" onclick="toggleStaff(\'' + safeName + '\');">' +
+            '<div class="staff-card-top">' +
+              '<div class="staff-avatar">' + avatarHtml + '</div>' +
+              '<div style="min-width:0;">' +
+                '<div class="staff-name">' + esc(r.shortName) + '</div>' +
+                '<div class="staff-id">' + esc(r.fullName) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="staff-amount">' + fmtRp(r.achievement) + '</div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:11.5px;">' +
+              '<span style="color:var(--ink-muted);">Target: ' + fmtRp(r.target) + '</span>' +
+              '<span class="badge ' + badgeClass(r.achPct) + '">' + fmtPct(r.achPct) + '</span>' +
+            '</div>' +
+            '<div class="progress-track"><div class="progress-fill' + pCls + '" style="transform:scaleX(' + (pWidth / 100).toFixed(4) + ');"></div></div>' +
+            '<div class="staff-mini-stats">' +
+              '<div><span>Remaining</span><b style="color:' + (r.remaining >= 0 ? 'var(--ok-fg)' : 'var(--bad-fg)') + ';">' + (r.remaining >= 0 ? '+' : '-') + 'Rp ' + Math.abs(Math.round(r.remaining / 1000)).toLocaleString('id-ID') + 'k</b></div>' +
+              '<div><span>CR TV</span><b>' + fmtPct(r.crTvPct) + '</b></div>' +
+              '<div><span>CR Phone</span><b>' + fmtPct(r.crPhonePct) + '</b></div>' +
+            '</div>' +
+          '</div>';
+
+        bodyHtml +=
+          '<tr data-staff-row="' + esc(r.fullName) + '" class="' + (isSel ? 'row-highlight' : '') + '">' +
+            '<td><b>' + esc(r.shortName) + '</b> <span style="color:var(--ink-muted);font-size:11px;">(' + esc(r.fullName.split('-')[0].trim()) + ')</span></td>' +
+            '<td class="num">' + fmtRp(r.target) + '</td>' +
+            '<td class="num"><b>' + fmtRp(r.achievement) + '</b></td>' +
+            '<td class="num"><span class="badge ' + badgeClass(r.achPct) + '">' + fmtPct(r.achPct) + '</span></td>' +
+            '<td class="num" style="color:' + (r.remaining >= 0 ? 'var(--ok-fg)' : 'var(--bad-fg)') + ';font-weight:700;">' + fmtRp(r.remaining) + '</td>' +
+            '<td class="num">' + fmtNum(r.tvLed) + '</td>' +
+            '<td class="num">' + fmtNum(r.tvAcc) + '</td>' +
+            '<td class="num">' + fmtPct(r.crTvPct) + '</td>' +
+            '<td class="num">' + fmtNum(r.phone) + '</td>' +
+            '<td class="num">' + fmtNum(r.hydrogel) + '</td>' +
+            '<td class="num">' + fmtPct(r.crPhonePct) + '</td>' +
+          '</tr>';
+      });
+
+      bodyHtml +=
+        '<tr class="row-total">' +
+          '<td>TOTAL</td>' +
+          '<td class="num">' + fmtRp(tot.target) + '</td>' +
+          '<td class="num">' + fmtRp(tot.achievement) + '</td>' +
+          '<td class="num">' + fmtPct(tot.achPct) + '</td>' +
+          '<td class="num">' + fmtRp(tot.remaining) + '</td>' +
+          '<td class="num">' + fmtNum(tot.tvLed) + '</td>' +
+          '<td class="num">' + fmtNum(tot.tvAcc) + '</td>' +
+          '<td class="num">' + fmtPct(tot.crTvPct) + '</td>' +
+          '<td class="num">' + fmtNum(tot.phone) + '</td>' +
+          '<td class="num">' + fmtNum(tot.hydrogel) + '</td>' +
+          '<td class="num">' + fmtPct(tot.crPhonePct) + '</td>' +
+        '</tr>';
+
+      cards.innerHTML = cardsHtml;
+      body.innerHTML = bodyHtml;
+      requestAnimationFrame(renderDailyCharts);
+    }
+
+    function destroyChart(id) {
+      if (CHARTS[id]) { CHARTS[id].destroy(); delete CHARTS[id]; }
+    }
+
+    function toggleStaff(fullName) {
+      ACTIVE_STAFF = (fullName === 'ALL' || ACTIVE_STAFF === fullName) ? 'ALL' : fullName;
+      document.getElementById('resetStaffBtn').style.display = ACTIVE_STAFF === 'ALL' ? 'none' : 'inline-flex';
+      document.querySelectorAll('.staff-card[data-staff]').forEach(function (el) {
+        const nm = el.getAttribute('data-staff');
+        el.classList.remove('selected', 'dimmed');
+        if (ACTIVE_STAFF !== 'ALL') {
+          el.classList.add(nm === ACTIVE_STAFF ? 'selected' : 'dimmed');
+        }
+      });
+      document.querySelectorAll('#dailyTableBody tr[data-staff-row]').forEach(function (el) {
+        el.classList.toggle('row-highlight', el.getAttribute('data-staff-row') === ACTIVE_STAFF);
+      });
+      if (CHARTS.staffBarChart && APP_DATA) {
+        CHARTS.staffBarChart.data.datasets[1].backgroundColor = APP_DATA.daily.staff.map(function (s) {
+          if (ACTIVE_STAFF !== 'ALL' && ACTIVE_STAFF !== s.fullName) return 'rgba(43, 164, 203, 0.25)';
+          return s.achPct >= 100 ? '#0d9488' : '#2ba4cb';
+        });
+        CHARTS.staffBarChart.update();
+      }
+    }
+
+    function renderDailyCharts() {
+      if (!APP_DATA) return;
+      const staff = APP_DATA.daily.staff;
+      const labels = staff.map(function (s) { return s.shortName; });
+
+      destroyChart('staffBarChart');
+      const ctx1 = document.getElementById('staffBarChart');
+      if (ctx1) {
+        CHARTS.staffBarChart = new Chart(ctx1, {
+          type: 'bar',
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: 'Target',
+                data: staff.map(function (s) { return s.target; }),
+                backgroundColor: 'rgba(22, 68, 112, 0.22)',
+                borderRadius: 8
+              },
+              {
+                label: 'Achievement',
+                data: staff.map(function (s) { return s.achievement; }),
+                backgroundColor: staff.map(function (s) {
+                  if (ACTIVE_STAFF !== 'ALL' && ACTIVE_STAFF !== s.fullName) return 'rgba(43, 164, 203, 0.25)';
+                  return s.achPct >= 100 ? '#0d9488' : '#2ba4cb';
+                }),
+                borderRadius: 8
+              }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            animation: { duration: 300, easing: 'easeOutQuart' },
+            plugins: {
+              legend: { position: 'bottom' },
+              tooltip: { callbacks: { label: function (c) { return c.dataset.label + ': ' + fmtRp(c.raw); } } }
+            },
+            scales: {
+              y: { beginAtZero: true, ticks: { callback: function (v) { return (v / 1e6).toFixed(0) + ' Jt'; } } }
+            }
+          }
+        });
+      }
+
+      destroyChart('crChart');
+      const ctx2 = document.getElementById('crChart');
+      if (ctx2) {
+        CHARTS.crChart = new Chart(ctx2, {
+          type: 'bar',
+          data: {
+            labels: labels,
+            datasets: [
+              { label: 'CR TV (%)', data: staff.map(function (s) { return s.crTvPct; }), backgroundColor: '#164470', borderRadius: 8 },
+              { label: 'CR Phone (%)', data: staff.map(function (s) { return s.crPhonePct; }), backgroundColor: '#2ba4cb', borderRadius: 8 }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            animation: { duration: 300, easing: 'easeOutQuart' },
+            plugins: {
+              legend: { position: 'bottom' },
+              tooltip: { callbacks: { label: function (c) { return c.dataset.label + ': ' + fmtPct(c.raw); } } }
+            },
+            scales: {
+              y: { beginAtZero: true, ticks: { callback: function (v) { return v + '%'; } } }
+            }
+          }
+        });
+      }
+    }
+
+    // ==================== TAB 2: PRODUCT FOCUS ====================
+    function fmtContestVal(val, unitType) {
+      if (unitType === 'percent') return fmtPct(val);
+      if (unitType === 'currency') return Number(val || 0) === 0 ? '0' : Math.round(Number(val)).toLocaleString('id-ID');
+      return fmtNum(val);
+    }
+
+    function renderFocus() {
+      if (!APP_DATA) return;
+      const chipWrap = document.getElementById('focusFilterChips');
+      const staffNames = APP_DATA.daily.staff.map(function (s) { return s.shortName; });
+      let chipsHtml = '<button class="chip' + (FOCUS_STAFF === 'ALL' ? ' active' : '') + '" onclick="FOCUS_STAFF=\'ALL\';renderFocus();">Semua</button>';
+      staffNames.forEach(function (nm) {
+        chipsHtml += '<button class="chip' + (FOCUS_STAFF === nm ? ' active' : '') + '" onclick="FOCUS_STAFF=\'' + esc(nm) + '\';renderFocus();">' + esc(nm) + '</button>';
+      });
+      chipWrap.innerHTML = chipsHtml;
+
+      const grid = document.getElementById('contestGrid');
+      let gridHtml = '';
+
+      APP_DATA.productFocus.forEach(function (c) {
+        let rowsHtml = '';
+        c.rows.forEach(function (r) {
+          if (FOCUS_STAFF !== 'ALL' && r.shortName !== FOCUS_STAFF) return;
+          rowsHtml +=
+            '<tr>' +
+              '<td>' + esc(r.shortName) + '</td>' +
+              '<td class="num">' + (r.hasTarget ? fmtContestVal(r.target, c.unitType) : '-') + '</td>' +
+              '<td class="num"><b>' + fmtContestVal(r.actual, c.unitType) + '</b></td>' +
+              '<td class="num">' + (r.hasTarget && r.target > 0 ? '<span class="badge ' + badgeClass(r.pct) + '">' + fmtPct(r.pct) + '</span>' : '-') + '</td>' +
+            '</tr>';
+        });
+        if (FOCUS_STAFF === 'ALL') {
+          rowsHtml +=
+            '<tr class="row-total">' +
+              '<td>TOTAL</td>' +
+              '<td class="num">' + fmtContestVal(c.totalTarget, c.unitType) + '</td>' +
+              '<td class="num">' + fmtContestVal(c.totalActual, c.unitType) + '</td>' +
+              '<td class="num">' + fmtPct(c.totalPct) + '</td>' +
+            '</tr>';
+        }
+        const barW = Math.min(1, Math.max(0, (c.totalPct || 0) / 100)).toFixed(4);
+        const barCls = c.totalPct >= 100 ? '' : (c.totalPct >= 60 ? ' warn' : ' bad');
+        gridHtml +=
+          '<div class="contest-card">' +
+            '<div class="contest-head">' +
+              '<div class="contest-title">' + esc(c.title) + (c.unitType === 'currency' ? ' <span style="font-size:10px;color:var(--ink-muted);font-weight:600;">(Rp)</span>' : '') + '</div>' +
+              '<span class="badge ' + badgeClass(c.totalPct) + '">' + fmtPct(c.totalPct) + '</span>' +
+            '</div>' +
+            '<div class="contest-bar"><div class="contest-bar-fill' + barCls + '" style="transform:scaleX(' + barW + ');"></div></div>' +
+            '<div class="compact-wrap">' +
+              '<table class="compact-table">' +
+                '<colgroup><col style="width:22%" /><col style="width:28%" /><col style="width:28%" /><col style="width:22%" /></colgroup>' +
+                '<thead><tr><th>Staff</th><th class="num">Target</th><th class="num">Actual</th><th class="num">Ach %</th></tr></thead>' +
+                '<tbody>' + rowsHtml + '</tbody>' +
+              '</table>' +
+            '</div>' +
+          '</div>';
+      });
+      grid.innerHTML = gridHtml;
+    }
+
+    // ==================== TAB 3: BRAND & INSTALLMENT ====================
+    function renderBrand() {
+      if (!APP_DATA) return;
+      const b = APP_DATA.breakdown;
+      document.getElementById('brandKpiGrid').innerHTML =
+        '<div class="kpi-card hero"><div class="kpi-top-row"><div class="kpi-label">Phone / Tablet Daily</div><div class="kpi-icon">📱</div></div><div class="kpi-val">' + fmtRp(b.phone.total.value) + '</div><div class="kpi-foot"><span class="badge ok">' + fmtNum(b.phone.total.qty) + ' unit</span><span>terjual hari ini</span></div></div>' +
+        '<div class="kpi-card tone-tv"><div class="kpi-top-row"><div class="kpi-label">CE / Electronics Daily</div><div class="kpi-icon">📺</div></div><div class="kpi-val">' + fmtRp(b.ce.total.value) + '</div><div class="kpi-foot"><span class="badge info">' + fmtNum(b.ce.total.qty) + ' unit</span><span>terjual hari ini</span></div></div>' +
+        '<div class="kpi-card tone-ok"><div class="kpi-top-row"><div class="kpi-label">Installment Daily</div><div class="kpi-icon">💳</div></div><div class="kpi-val">' + fmtRp(b.installment.total.value) + '</div><div class="kpi-foot"><span class="badge ok">' + fmtNum(b.installment.total.qty) + ' kontrak</span><span>aktif hari ini</span></div></div>';
+
+      const fillTable = function (elId, data) {
+        let html = '';
+        data.items.forEach(function (it) {
+          html += '<tr><td>' + esc(it.name) + '</td><td class="num">' + fmtNum(it.qty) + '</td><td class="num">' + fmtNum(Math.round(it.value)) + '</td></tr>';
+        });
+        html += '<tr class="row-total"><td>Total</td><td class="num">' + fmtNum(data.total.qty) + '</td><td class="num">' + fmtNum(Math.round(data.total.value)) + '</td></tr>';
+        document.getElementById(elId).innerHTML = html;
+      };
+      fillTable('phoneBrandTable', b.phone);
+      fillTable('ceBrandTable', b.ce);
+      fillTable('installmentBrandTable', b.installment);
+
+      renderBrandCharts();
+    }
+
+    function renderBrandCharts() {
+      if (!APP_DATA) return;
+      const b = APP_DATA.breakdown;
+      const palette = ['#164470', '#2ba4cb', '#0d9488', '#38bdf8', '#f59e0b', '#6366f1', '#ec4899', '#64748b'];
+
+      const makeDoughnut = function (id, items) {
+        destroyChart(id);
+        const ctx = document.getElementById(id);
+        if (!ctx) return;
+        const active = items.filter(function (i) { return i.value > 0; });
+        if (!active.length) {
+          CHARTS[id] = new Chart(ctx, {
+            type: 'doughnut',
+            data: { labels: ['Belum ada data'], datasets: [{ data: [1], backgroundColor: ['#e2e8f0'] }] },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+          });
+          return;
+        }
+        CHARTS[id] = new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels: active.map(function (i) { return i.name; }),
+            datasets: [{ data: active.map(function (i) { return i.value; }), backgroundColor: palette, borderWidth: 2, borderColor: '#fff' }]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            animation: { duration: 300, easing: 'easeOutQuart' }, cutout: '58%',
+            plugins: {
+              legend: { position: 'bottom' },
+              tooltip: { callbacks: { label: function (c) { return c.label + ': ' + fmtRp(c.raw); } } }
+            }
+          }
+        });
+      };
+
+      makeDoughnut('phoneBrandChart', b.phone.items);
+      makeDoughnut('ceBrandChart', b.ce.items);
+      makeDoughnut('installmentBrandChart', b.installment.items);
+    }
+
+
+    // Boot
+    loadDashboard(getSavedPin());
+  </script>
+</body>
+</html>
