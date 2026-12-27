@@ -55,102 +55,130 @@
       position: relative;
     }
 
-    /* ---------------- SIDEBAR ---------------- */
+    /* ---------------- SIDEBAR (LIGHT, SIMPLE & INTERACTIVE) ---------------- */
     .sidebar {
-      width: var(--sidebar-w);
+      width: 232px;
       flex-shrink: 0;
-      background: var(--sidebar-bg);
-      transform: translateZ(0);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: var(--radius-xl);
-      box-shadow: 0 22px 50px rgba(15, 45, 76, 0.22);
-      padding: 18px 13px;
+      background: #123456;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      box-shadow: 0 12px 28px rgba(15, 45, 76, 0.16);
+      padding: 16px 12px;
       display: flex;
       flex-direction: column;
       color: #f4f9fd;
       position: sticky;
       top: 16px;
       height: calc(100vh - 32px);
-      overflow-y: auto;
-      overflow-x: hidden;
-      transition: width 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: visible;
+      transition: width 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 40;
     }
-    .sidebar.collapsed { width: var(--sidebar-w-collapsed); }
+    .sidebar.collapsed { width: 72px; padding: 16px 10px; }
     .sidebar.collapsed .brand-meta,
     .sidebar.collapsed .nav-label,
     .sidebar.collapsed .nav-group-title,
     .sidebar.collapsed .sidebar-footer-text { display: none; }
-    .sidebar.collapsed .nav-item { justify-content: center; padding: 12px; }
+    .sidebar.collapsed .nav-item { justify-content: center; padding: 11px 0; }
     .sidebar.collapsed .brand-row { flex-direction: column; align-items: center; gap: 10px; padding: 2px 0 14px; }
-    .sidebar.collapsed .collapse-btn { position: static; transform: rotate(180deg); }
-    .sidebar.collapsed .collapse-btn:hover { transform: rotate(180deg) scale(1.08); }
+    .sidebar.collapsed .collapse-btn { margin-left: 0; transform: rotate(180deg); }
+    .sidebar.collapsed .collapse-btn:hover { transform: rotate(180deg) scale(1.06); }
 
     .brand-row {
       display: flex;
       align-items: center;
-      gap: 11px;
-      padding: 2px 6px 18px;
-      position: relative;
+      gap: 10px;
+      padding: 2px 4px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 10px;
     }
     .brand-badge {
-      width: 40px; height: 40px; border-radius: 13px;
+      width: 36px; height: 36px; border-radius: 11px;
       background: linear-gradient(145deg, #32b4d6, #5edec5);
-      color: var(--accent-deep);
+      color: #0e3252;
       display: grid; place-items: center;
-      font-weight: 800; font-size: 13px; flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(12, 40, 68, 0.25);
+      font-weight: 800; font-size: 12px; flex-shrink: 0;
     }
-    .brand-meta { overflow: hidden; white-space: nowrap; }
-    .brand-name { font-size: 13.5px; font-weight: 800; line-height: 1.2; }
-    .brand-sub { font-size: 11px; opacity: 0.78; margin-top: 2px; }
+    .brand-meta { min-width: 0; flex: 1; overflow: hidden; white-space: nowrap; }
+    .brand-name { font-size: 13px; font-weight: 700; line-height: 1.2; text-overflow: ellipsis; overflow: hidden; }
+    .brand-sub { font-size: 11px; color: rgba(244, 249, 253, 0.65); margin-top: 2px; }
 
     .collapse-btn {
-      position: absolute; right: 2px; top: 9px;
-      width: 26px; height: 26px; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.65);
-      background: rgba(255,255,255,0.95); color: var(--accent-deep);
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
-      font-size: 15px; font-weight: 800; line-height: 1; padding-bottom: 2px;
-      transition: transform 0.2s ease;
+      margin-left: auto; flex-shrink: 0;
+      width: 26px; height: 26px; border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.1); color: #e6f2fb;
+      display: grid; place-items: center; cursor: pointer;
+      transition: background 0.16s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .collapse-btn:hover { transform: scale(1.08); }
+    .collapse-btn:hover { background: rgba(255, 255, 255, 0.2); }
 
     .nav-group-title {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; opacity: 0.56;
-      padding: 12px 10px 6px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.09em;
+      text-transform: uppercase; color: rgba(244, 249, 253, 0.45);
+      padding: 6px 10px 6px;
     }
     .nav-item {
-      display: flex; align-items: center; gap: 11px;
-      padding: 11px 12px; border-radius: 13px;
-      border: none; background: transparent; color: rgba(244, 249, 253, 0.85);
+      position: relative;
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 12px;
+      border: none; background: transparent; color: rgba(244, 249, 253, 0.78);
       font-family: inherit; font-size: 13px; font-weight: 600;
       cursor: pointer; width: 100%; text-align: left;
-      margin-bottom: 4px; transition: background 0.18s ease, color 0.18s ease;
+      margin-bottom: 3px;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
     }
-    .nav-item:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .nav-item:hover { background: rgba(255, 255, 255, 0.08); color: #fff; transform: translateX(2px); }
+    .sidebar.collapsed .nav-item:hover { transform: none; }
     .nav-item.active {
-      background: linear-gradient(135deg, rgba(43, 164, 203, 0.92), rgba(28, 120, 168, 0.92));
+      background: rgba(43, 164, 203, 0.24);
       color: #fff;
-      box-shadow: 0 8px 18px rgba(10, 32, 54, 0.28);
     }
-    .nav-icon { font-size: 15px; width: 20px; text-align: center; flex-shrink: 0; }
+    .nav-item.active::before {
+      content: ''; position: absolute; left: 0; top: 8px; bottom: 8px;
+      width: 3px; border-radius: 99px; background: #5edec5;
+    }
+    .sidebar.collapsed .nav-item.active::before { left: -10px; }
+    .nav-icon {
+      width: 19px; height: 19px; display: grid; place-items: center; flex-shrink: 0;
+      opacity: 0.9;
+    }
+    .nav-item.active .nav-icon { color: #5edec5; opacity: 1; }
+
+    /* Tooltip otomatis saat sidebar diperkecil */
+    .sidebar.collapsed .nav-item::after,
+    .sidebar.collapsed .sidebar-footer-btn::after {
+      content: attr(data-tip);
+      position: absolute; left: calc(100% + 12px); top: 50%;
+      transform: translateY(-50%) translateX(-4px);
+      background: #0f2c48; color: #fff; font-size: 11.5px; font-weight: 600;
+      padding: 6px 10px; border-radius: 8px; white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(10, 30, 50, 0.24);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      z-index: 60;
+    }
+    .sidebar.collapsed .nav-item:hover::after,
+    .sidebar.collapsed .sidebar-footer-btn:hover::after {
+      opacity: 1; transform: translateY(-50%) translateX(0);
+    }
 
     .sidebar-footer {
       margin-top: auto;
-      padding: 12px 10px 4px;
-      border-top: 1px solid rgba(255,255,255,0.14);
-      font-size: 11px; opacity: 0.78;
+      padding: 12px 6px 2px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11px; color: rgba(244, 249, 253, 0.62);
     }
     .sidebar-footer-btn {
+      position: relative;
       display: flex; align-items: center; justify-content: center; gap: 7px;
       width: 100%; margin-top: 8px; padding: 8px 10px;
-      border-radius: 10px; border: 1px solid rgba(255,255,255,0.22);
-      background: rgba(255,255,255,0.08); color: #fff;
-      font-family: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer;
+      border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06); color: rgba(244, 249, 253, 0.9);
+      font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
     }
-    .sidebar-footer-btn:hover { background: rgba(255,255,255,0.16); }
+    .sidebar-footer-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
 
     /* ---------------- MAIN ---------------- */
     .main-area {
@@ -612,26 +640,32 @@
         <div class="brand-badge">TB2</div>
         <div class="brand-meta">
           <div class="brand-name">Tarum Barat II</div>
-          <div class="brand-sub">Daily Achievement · 14107</div>
+          <div class="brand-sub">Daily · 14107</div>
         </div>
-        <button class="collapse-btn" onclick="toggleCollapse()" title="Perkecil sidebar">‹</button>
+        <button class="collapse-btn" onclick="toggleCollapse()" aria-label="Perkecil sidebar" title="Perkecil / Perlebar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
       </div>
 
-      <div class="nav-group-title">Ringkasan</div>
-      <button class="nav-item active" data-tab="daily" onclick="switchTab('daily', this)">
-        <span class="nav-icon">📊</span><span class="nav-label">DAILY</span>
+      <div class="nav-group-title">Menu</div>
+      <button class="nav-item active" data-tab="daily" data-tip="Daily" aria-current="page" onclick="switchTab('daily', this)">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16v-6"/></svg></span>
+        <span class="nav-label">Daily</span>
       </button>
-      <button class="nav-item" data-tab="focus" onclick="switchTab('focus', this)">
-        <span class="nav-icon">🎯</span><span class="nav-label">PRODUCT FOCUS</span>
+      <button class="nav-item" data-tab="focus" data-tip="Product Focus" onclick="switchTab('focus', this)">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+        <span class="nav-label">Product Focus</span>
       </button>
-      <button class="nav-item" data-tab="brand" onclick="switchTab('brand', this)">
-        <span class="nav-icon">🏷️</span><span class="nav-label">BRAND & CICILAN</span>
+      <button class="nav-item" data-tab="brand" data-tip="Brand & Cicilan" onclick="switchTab('brand', this)">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
+        <span class="nav-label">Brand &amp; Cicilan</span>
       </button>
 
       <div class="sidebar-footer">
         <div class="sidebar-footer-text" id="footerUpdate">Terakhir sinkron: -</div>
-        <button class="sidebar-footer-btn" onclick="resetPin()" title="Keluar / Ganti PIN">
-          <span>🔒</span><span class="sidebar-footer-text">Kunci Dashboard</span>
+        <button class="sidebar-footer-btn" data-tip="Kunci" onclick="resetPin()" title="Keluar / Ganti PIN">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span class="sidebar-footer-text">Kunci</span>
         </button>
       </div>
     </aside>
@@ -876,8 +910,8 @@
 
     function switchTab(tabId, btn) {
       CURRENT_TAB = tabId;
-      document.querySelectorAll('.nav-item').forEach(function (el) { el.classList.remove('active'); });
-      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(function (el) { el.classList.remove('active'); el.removeAttribute('aria-current'); });
+      if (btn) { btn.classList.add('active'); btn.setAttribute('aria-current', 'page'); }
       document.querySelectorAll('.tab-pane').forEach(function (p) { p.classList.remove('active'); });
       const target = document.getElementById('tab-' + tabId);
       if (target) target.classList.add('active');
