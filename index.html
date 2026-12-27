@@ -993,6 +993,7 @@
           document.getElementById('loadingBanner').style.display = 'none';
           if (!showedCache) showError('Gagal memuat data: ' + (err.message || err));
         });
+    }
 
     function showError(msg) {
       const el = document.getElementById('errorBanner');
