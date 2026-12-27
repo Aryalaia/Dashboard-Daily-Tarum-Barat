@@ -399,7 +399,8 @@
       gap: 10px; margin-top: 12px; font-size: 12px; color: var(--ink-soft);
       flex-wrap: wrap;
     }
-    .chart-box { position: relative; height: 260px; width: 100%; }
+    .chart-box { position: relative; height: 260px; min-height: 260px; width: 100%; }
+    .chart-box canvas { display: block; width: 100% !important; height: 100% !important; }
 
     /* ---------------- FILTER CHIPS ---------------- */
     .chip-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -895,27 +896,25 @@
         requestAnimationFrame(renderFocus);
       }
       if (tabId === 'brand' && APP_DATA) {
-        requestAnimationFrame(function () {
+        setTimeout(function () {
           if (!BRAND_RENDERED) {
             BRAND_RENDERED = true;
             renderBrand();
-          } else if (CHARTS.phoneBrandChart) {
-            ['phoneBrandChart', 'ceBrandChart', 'installmentBrandChart'].forEach(function (k) {
-              if (CHARTS[k]) CHARTS[k].resize();
-            });
+          } else {
+            renderBrandCharts();
           }
-        });
+        }, 80);
       }
       if (tabId === 'daily' && APP_DATA) {
-        requestAnimationFrame(function () {
+        setTimeout(function () {
           if (CHARTS.staffBarChart) {
             ['staffBarChart', 'crChart'].forEach(function (k) {
-              if (CHARTS[k]) CHARTS[k].resize();
+              if (CHARTS[k]) { CHARTS[k].resize(); CHARTS[k].update('none'); }
             });
           } else {
             renderDailyCharts();
           }
-        });
+        }, 80);
       }
     }
 
@@ -1292,7 +1291,7 @@
       fillTable('ceBrandTable', b.ce);
       fillTable('installmentBrandTable', b.installment);
 
-      renderBrandCharts();
+      setTimeout(renderBrandCharts, 80);
     }
 
     function renderBrandCharts() {
@@ -1303,7 +1302,10 @@
       const makeDoughnut = function (id, items) {
         destroyChart(id);
         const ctx = document.getElementById(id);
-        if (!ctx) return;
+        if (!ctx || typeof Chart === 'undefined') return;
+        ctx.style.display = 'block';
+        ctx.style.width = '100%';
+        ctx.style.height = '100%';
         const active = items.filter(function (i) { return i.value > 0; });
         if (!active.length) {
           CHARTS[id] = new Chart(ctx, {
